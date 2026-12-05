@@ -1,0 +1,87 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Surfaces -->
+    <Color x:Key="WindowColor">#FF080D15</Color>
+    <Color x:Key="SidebarColor">#FF070B12</Color>
+    <Color x:Key="SurfaceColor">#FF101927</Color>
+    <Color x:Key="SurfaceAltColor">#FF15202F</Color>
+    <Color x:Key="SurfaceHoverColor">#FF1A2637</Color>
+    <Color x:Key="SurfaceSunkenColor">#FF0B131F</Color>
+    <Color x:Key="BorderColor">#FF1D2A3C</Color>
+    <Color x:Key="BorderStrongColor">#FF2A3B52</Color>
+
+    <!-- Text: all text is rendered white for maximum contrast on every theme. -->
+    <Color x:Key="TextColor">#FFFFFFFF</Color>
+    <Color x:Key="TextDimColor">#FFFFFFFF</Color>
+    <Color x:Key="TextFaintColor">#FFFFFFFF</Color>
+
+    <!-- Accents -->
+    <Color x:Key="AccentColor">#FF20D6A4</Color>
+    <Color x:Key="AccentDeepColor">#FF0EA47D</Color>
+    <Color x:Key="CyanColor">#FF38BDF8</Color>
+    <Color x:Key="BlueColor">#FF3B82F6</Color>
+    <Color x:Key="WarnColor">#FFF5A524</Color>
+    <Color x:Key="DangerColor">#FFEF4444</Color>
+    <Color x:Key="SuccessColor">#FF22C55E</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="WindowBrush" Color="{StaticResource WindowColor}" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="{StaticResource SidebarColor}" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="{StaticResource SurfaceAltColor}" />
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{StaticResource SurfaceHoverColor}" />
+    <SolidColorBrush x:Key="SurfaceSunkenBrush" Color="{StaticResource SurfaceSunkenColor}" />
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}" />
+
+    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}" />
+    <SolidColorBrush x:Key="TextDimBrush" Color="{StaticResource TextDimColor}" />
+    <SolidColorBrush x:Key="TextFaintBrush" Color="{StaticResource TextFaintColor}" />
+
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="AccentDeepBrush" Color="{StaticResource AccentDeepColor}" />
+    <SolidColorBrush x:Key="CyanBrush" Color="{StaticResource CyanColor}" />
+    <SolidColorBrush x:Key="BlueBrush" Color="{StaticResource BlueColor}" />
+    <SolidColorBrush x:Key="WarnBrush" Color="{StaticResource WarnColor}" />
+    <SolidColorBrush x:Key="WarnSoftBrush" Color="#26F5A524" />
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#22EF4444" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#1F22C55E" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#2620D6A4" />
+    <SolidColorBrush x:Key="AccentBorderBrush" Color="#5520D6A4" />
+    <SolidColorBrush x:Key="BlueSoftBrush" Color="#1F3B82F6" />
+    <SolidColorBrush x:Key="GaugeTrackBrush" Color="#FF14202E" />
+    <SolidColorBrush x:Key="GaugeGlowBrush" Color="#1F20D6A4" />
+    <SolidColorBrush x:Key="HealthBrush" Color="#FFF472B6" />
+    <SolidColorBrush x:Key="HealthSoftBrush" Color="#1FF472B6" />
+    <SolidColorBrush x:Key="MemoryBrush" Color="#FFC084FC" />
+    <SolidColorBrush x:Key="OverlayBrush" Color="#C4060A11" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#FF29394F" />
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#FF3B5170" />
+
+    <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF20D6A4" Offset="0" />
+        <GradientStop Color="#FF38BDF8" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GaugeGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF20D6A4" Offset="0" />
+        <GradientStop Color="#FF38BDF8" Offset="0.75" />
+        <GradientStop Color="#FF3B82F6" Offset="1" />
+    </LinearGradientBrush>
+
+    <RadialGradientBrush x:Key="WindowGlow" Center="0.92,0.02" GradientOrigin="0.92,0.02"
+                         RadiusX="0.72" RadiusY="0.72">
+        <GradientStop Color="#1A20D6A4" Offset="0" />
+        <GradientStop Color="#00060A11" Offset="1" />
+    </RadialGradientBrush>
+
+    <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+    <FontFamily x:Key="IconFont">Segoe MDL2 Assets</FontFamily>
+
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=System.Runtime" x:Key="Radius">14</sys:Double>
+
+</ResourceDictionary>

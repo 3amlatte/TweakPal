@@ -1,0 +1,447 @@
+<UserControl x:Class="TweakPal.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             TextElement.Foreground="{DynamicResource TextBrush}">
+    <UserControl.Resources>
+        <Style x:Key="ThemeTile" TargetType="ListBoxItem">
+            <Setter Property="Margin" Value="0,0,10,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="bd" Width="168" CornerRadius="10"
+                                Background="{DynamicResource SurfaceAltBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                Padding="10,8" ToolTip="{Binding Tagline}">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush"
+                                        Value="{DynamicResource AccentDeepBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bd" Property="Background"
+                                        Value="{DynamicResource AccentSoftBrush}" />
+                                <Setter TargetName="bd" Property="BorderBrush"
+                                        Value="{DynamicResource AccentBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <UserControl.RenderTransform>
+        <TranslateTransform Y="0" />
+    </UserControl.RenderTransform>
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.16" />
+                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                     From="7" To="0" Duration="0:0:0.16">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,14">
+            <TextBlock Text="Settings" Style="{StaticResource H1}" />
+            <TextBlock Text="Control how TweakPal scans, cleans, installs and stores data."
+                       Style="{StaticResource FaintText}" Margin="0,3,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="920" HorizontalAlignment="Left">
+
+                <!-- Appearance -->
+                <Border Style="{StaticResource Card}" Padding="18,16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,2">
+                            <StackPanel>
+                                <TextBlock Text="Appearance" Style="{StaticResource H2}" FontSize="13.5" />
+                                <TextBlock Text="Choose a color theme. Changes apply instantly and are remembered."
+                                           Style="{StaticResource FaintText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}"
+                                             VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding ThemeName}" FontSize="10.5"
+                                               Foreground="{DynamicResource TextDimBrush}" Margin="6,0,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <ListBox ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
+                                 Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource ThemeTile}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" Margin="0,10,0,0">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                                                <Border Width="27" Height="14" CornerRadius="3"
+                                                        Background="{Binding PreviewWindow}" />
+                                                <Border Width="27" Height="14" Margin="4,0,0,0" CornerRadius="3"
+                                                        Background="{Binding PreviewSurface}" />
+                                                <Border Width="27" Height="14" Margin="4,0,0,0" CornerRadius="3"
+                                                        Background="{Binding PreviewAccent}" />
+                                                <Border Width="27" Height="14" Margin="4,0,0,0" CornerRadius="3"
+                                                        Background="{Binding PreviewText}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <TextBlock x:Name="check" Text="&#xE73E;"
+                                                   Style="{StaticResource Glyph}" FontSize="10"
+                                                   Foreground="{DynamicResource AccentBrush}"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                   Visibility="Collapsed" />
+                                    </Grid>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger
+                                            Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                                            Value="True">
+                                            <Setter TargetName="check" Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+
+                <!-- Scanning -->
+                <Border Style="{StaticResource Card}" Padding="18,16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Scanning" Style="{StaticResource H2}" FontSize="13.5" Margin="0,0,0,12" />
+
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="Scan for updates on startup" FontSize="12.5" FontWeight="SemiBold" />
+                                <TextBlock Text="Off by default. TweakPal only checks for driver updates when you press Scan now."
+                                           Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="1" Style="{StaticResource Switch}"
+                                      IsChecked="{Binding ScanOnStartup}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Style="{StaticResource Divider}" Margin="0,0,0,14" />
+
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="Query the Microsoft Update Catalog" FontSize="12.5"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="Search Microsoft's public driver catalog by hardware ID in addition to Windows Update. Disable for a faster scan."
+                                           Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="1" Style="{StaticResource Switch}"
+                                      IsChecked="{Binding CheckCatalog}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Style="{StaticResource Divider}" Margin="0,0,0,14" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="Show Windows inbox drivers" FontSize="12.5" FontWeight="SemiBold" />
+                                <TextBlock Text="Include Microsoft-supplied drivers in the device list. They rarely receive catalog updates."
+                                           Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="1" Style="{StaticResource Switch}"
+                                      IsChecked="{Binding ShowInboxDrivers}" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Installation -->
+                <Border Style="{StaticResource Card}" Padding="18,16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Installation" Style="{StaticResource H2}" FontSize="13.5" Margin="0,0,0,12" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="Create a restore point before installing" FontSize="12.5"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="Uses Windows System Restore when it is enabled. You can roll back from the Windows recovery tools."
+                                           Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="1" Style="{StaticResource Switch}"
+                                      IsChecked="{Binding CreateRestorePoint}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Background="{DynamicResource SurfaceSunkenBrush}" CornerRadius="9" Padding="12,9"
+                                Margin="0,14,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72E;" Style="{StaticResource Glyph}" FontSize="12"
+                                           Foreground="{DynamicResource WarnBrush}" VerticalAlignment="Center" />
+                                <TextBlock Text="Installing drivers always requests administrator approval. The main window never runs elevated."
+                                           Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="8,0,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- App updates -->
+                <Border x:Name="AppUpdatesCard" Style="{StaticResource Card}" Padding="18,16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="App updates" Style="{StaticResource H2}" FontSize="13.5" Margin="0,0,0,12" />
+
+                        <StackPanel Margin="0,0,0,12">
+                            <TextBlock Text="Update feed URL" FontSize="12.5" FontWeight="SemiBold" />
+                            <TextBlock Text="Paste the URL of your update.json. Leave it empty to use update.json next to TweakPal.exe."
+                                       Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="0,2,0,7" />
+                            <TextBox Style="{StaticResource SearchBox}" Height="34"
+                                     Text="{Binding UpdateFeedUrl, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="Check for TweakPal updates on startup" FontSize="12.5"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="Off by default. Checks the feed when TweakPal opens and shows a prompt if a newer version exists."
+                                           Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="1" Style="{StaticResource Switch}"
+                                      IsChecked="{Binding CheckForUpdatesOnStartup}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="Install updates automatically" FontSize="12.5"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="Downloads, verifies and applies an available update, then restarts TweakPal."
+                                           Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="1" Style="{StaticResource Switch}"
+                                      IsChecked="{Binding InstallUpdatesAutomatically}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Background="{DynamicResource SurfaceSunkenBrush}" CornerRadius="9" Padding="12,9">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Ellipse Width="6" Height="6" VerticalAlignment="Center">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding UpdateIsError}" Value="True">
+                                                    <Setter Property="Fill" Value="{DynamicResource DangerBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Grid.Column="1" Text="{Binding UpdateStatus}" Style="{StaticResource FaintText}"
+                                           Margin="8,0,10,0" TextWrapping="Wrap" />
+                                <Button Grid.Column="2" Content="{Binding UpdateButtonText}"
+                                        Style="{StaticResource TinyButton}"
+                                        Command="{Binding CheckForUpdatesCommand}" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="Current version" Style="{StaticResource FaintText}" Margin="0,10,0,0" />
+                        <TextBlock Text="{Binding CurrentVersionText}" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Scheduled maintenance -->
+                <Border Style="{StaticResource Card}" Padding="18,16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Scheduled maintenance" Style="{StaticResource H2}" FontSize="13.5"
+                                   Margin="0,0,0,12" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="Weekly maintenance scan" FontSize="12.5" FontWeight="SemiBold" />
+                                <TextBlock Text="Runs a headless driver and junk scan every Sunday at 12:00. Nothing is installed or deleted automatically."
+                                           Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="1" Style="{StaticResource Switch}"
+                                      IsChecked="{Binding IsWeeklyTaskEnabled}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Background="{DynamicResource SurfaceSunkenBrush}" CornerRadius="9" Padding="12,9"
+                                Margin="0,14,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Ellipse Width="6" Height="6" VerticalAlignment="Center">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ScheduleError}" Value="True">
+                                                    <Setter Property="Fill" Value="{DynamicResource DangerBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Grid.Column="1" Text="{Binding ScheduleStatus}" Style="{StaticResource FaintText}"
+                                           Margin="8,0,10,0" TextWrapping="Wrap" />
+                                <Button Grid.Column="2" Content="{Binding MaintenanceButtonText}"
+                                        Style="{StaticResource TinyButton}"
+                                        Command="{Binding RunMaintenanceCommand}" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Locations -->
+                <Border Style="{StaticResource Card}" Padding="18,16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Files and logs" Style="{StaticResource H2}" FontSize="13.5" Margin="0,0,0,10" />
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="Application log" FontSize="12.5" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding LogPath}" Style="{StaticResource FaintText}"
+                                           TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="Open" Style="{StaticResource GhostButton}"
+                                    Command="{Binding OpenLogsCommand}" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="Driver backups" FontSize="12.5" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding BackupPath}" Style="{StaticResource FaintText}"
+                                           TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="Open" Style="{StaticResource GhostButton}"
+                                    Command="{Binding OpenBackupsCommand}" />
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="Preferences" FontSize="12.5" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding SettingsPath}" Style="{StaticResource FaintText}"
+                                           TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="Open" Style="{StaticResource GhostButton}"
+                                    Command="{Binding OpenSettingsFolderCommand}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Diagnostics -->
+                <Border x:Name="DiagnosticsCard" Style="{StaticResource Card}" Padding="18,16" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Diagnostic report" FontSize="12.5" FontWeight="SemiBold" />
+                            <TextBlock Text="Export system, driver, app, disk, update and security data for support."
+                                       Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Content="Export HTML" Style="{StaticResource GhostButton}"
+                                    Command="{Binding DataContext.ExportHtmlCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                            <Button Content="Export JSON" Style="{StaticResource GhostButton}" Margin="4,0,0,0"
+                                    Command="{Binding DataContext.ExportJsonCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- About -->
+                <Border Style="{StaticResource Card}" Padding="18,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Width="46" Height="46" CornerRadius="13" Background="{DynamicResource AccentGradient}"
+                                VerticalAlignment="Top">
+                            <Viewbox Width="22" Height="22">
+                                <Path Fill="#FF06170F"
+                                      Data="M 12,1.5 L 4,13.5 L 10,13.5 L 8,22.5 L 18,9.5 L 11.8,9.5 Z" />
+                            </Viewbox>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="14,0,20,0">
+                            <TextBlock Text="{Binding VersionText}" Style="{StaticResource H2}" FontSize="14" />
+                            <TextBlock Text="{Binding BuildText}" Style="{StaticResource FaintText}" Margin="0,2,0,0" />
+                            <TextBlock Style="{StaticResource FaintText}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                       Text="An independent Windows maintenance utility combining driver updates with a CCleaner-style disk cleaner. Not affiliated with IObit or Piriform/CCleaner. Driver packages are downloaded from Microsoft Update Catalog / Windows Update and installed with the Windows PnPUtil utility; cleaning only removes temporary files, caches and traces." />
+                        </StackPanel>
+
+                        <Border Grid.Column="2" Style="{StaticResource Chip}" VerticalAlignment="Top">
+                            <TextBlock Text="{Binding AccountLabel}" FontSize="10.5"
+                                       Foreground="{DynamicResource TextDimBrush}" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

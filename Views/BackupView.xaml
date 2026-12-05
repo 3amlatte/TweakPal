@@ -1,0 +1,267 @@
+<UserControl x:Class="TweakPal.Views.BackupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             TextElement.Foreground="{DynamicResource TextBrush}">
+    <UserControl.RenderTransform>
+        <TranslateTransform Y="0" />
+    </UserControl.RenderTransform>
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.16" />
+                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                     From="7" To="0" Duration="0:0:0.16">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Backup &amp; restore" Style="{StaticResource H1}" />
+                <TextBlock Text="Keep a copy of your current drivers and review past updates."
+                           Style="{StaticResource FaintText}" Margin="0,3,0,0" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Visibility="{Binding ShowBackups, Converter={StaticResource BoolToVis}}">
+                <Button Content="Open folder" Style="{StaticResource GhostButton}"
+                        Command="{Binding OpenFolderCommand}" />
+                <Button Content="Back up now" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0"
+                        Command="{Binding CreateCommand}" IsEnabled="{Binding CanEdit}" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+            <RadioButton GroupName="BackupTabs" Style="{StaticResource FilterPill}" Content="Backups"
+                         IsChecked="{Binding IsBackupsTab}" />
+            <RadioButton GroupName="BackupTabs" Style="{StaticResource FilterPill}" Margin="4,0,0,0"
+                         Content="History" IsChecked="{Binding IsHistoryTab}" />
+        </StackPanel>
+
+        <!-- Backups -->
+        <Grid Grid.Row="2" Visibility="{Binding ShowBackups, Converter={StaticResource BoolToVis}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Style="{StaticResource Card}" Padding="18,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Width="46" Height="46" CornerRadius="13" Background="{DynamicResource AccentSoftBrush}"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="&#xE8B7;" Style="{StaticResource Glyph}" FontSize="19"
+                                   Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="14,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="Driver store backup" Style="{StaticResource H2}" FontSize="14" />
+                        <TextBlock Text="Exports every third-party driver package installed on this PC, including its INF and binaries."
+                                   Style="{StaticResource SubText}" TextWrapping="Wrap" Margin="0,3,0,0" />
+                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                            <Ellipse Width="6" Height="6" VerticalAlignment="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{DynamicResource TextFaintBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                                <Setter Property="Fill" Value="{DynamicResource WarnBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsError}" Value="True">
+                                                <Setter Property="Fill" Value="{DynamicResource DangerBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding Status}" Style="{StaticResource FaintText}" Margin="7,0,0,0"
+                                       TextTrimming="CharacterEllipsis" MaxWidth="560" ToolTip="{Binding Status}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="2" Text="{Binding BackupCountText}" Style="{StaticResource FaintText}"
+                               VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="18,14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Saved backups" Style="{StaticResource H2}" FontSize="13.5"
+                                       VerticalAlignment="Center" />
+                            <Border Style="{StaticResource Chip}" Margin="8,0,0,0">
+                                <TextBlock Text="{Binding BackupCountText}" FontSize="10.5"
+                                           Foreground="{DynamicResource TextFaintBrush}" />
+                            </Border>
+                        </StackPanel>
+                        <Button Content="Refresh" Style="{StaticResource GhostButton}" HorizontalAlignment="Right"
+                                Command="{Binding RefreshCommand}" />
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                  Visibility="{Binding HasBackups, Converter={StaticResource BoolToVis}}">
+                        <ItemsControl ItemsSource="{Binding Backups}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource CardTight}" Background="{DynamicResource SurfaceAltBrush}"
+                                            Padding="14,10" Margin="0,0,0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="40" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Width="32" Height="32" CornerRadius="9" Background="{DynamicResource SurfaceSunkenBrush}"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE8B7;" Style="{StaticResource Glyph}" FontSize="14"
+                                                           Foreground="{DynamicResource TextDimBrush}"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+
+                                            <StackPanel Grid.Column="1" Margin="10,0,12,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding CreatedText}" FontSize="12.5" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Summary}" Style="{StaticResource FaintText}"
+                                                           Margin="0,2,0,0" />
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Content="Restore" Style="{StaticResource TinyButton}"
+                                                        Command="{Binding DataContext.RestoreCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Content="Delete" Style="{StaticResource GhostButton}" Padding="10,5"
+                                                        Margin="4,0,0,0" FontSize="12"
+                                                        Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                Visibility="{Binding HasBackups, Converter={StaticResource InverseBoolToVis}}">
+                        <TextBlock Text="No backups yet" FontSize="14" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" />
+                        <TextBlock Text="Create a backup before installing driver updates."
+                                   Style="{StaticResource SubText}" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                        <Button Content="Create the first backup" Style="{StaticResource SecondaryButton}"
+                                HorizontalAlignment="Center" Margin="0,12,0,0" Command="{Binding CreateCommand}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- History -->
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="18,14"
+                Visibility="{Binding ShowHistory, Converter={StaticResource BoolToVis}}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Margin="0,0,0,10">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Driver update history" Style="{StaticResource H2}" FontSize="13.5"
+                                   VerticalAlignment="Center" />
+                        <Border Style="{StaticResource Chip}" Margin="8,0,0,0">
+                            <TextBlock Text="{Binding HistoryCountText}" FontSize="10.5"
+                                       Foreground="{DynamicResource TextFaintBrush}" />
+                        </Border>
+                    </StackPanel>
+                    <Button Content="Clear history" Style="{StaticResource GhostButton}" HorizontalAlignment="Right"
+                            Command="{Binding ClearHistoryCommand}" />
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                              Visibility="{Binding HasHistory, Converter={StaticResource BoolToVis}}">
+                    <ItemsControl ItemsSource="{Binding History}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource CardTight}" Background="{DynamicResource SurfaceAltBrush}"
+                                        Padding="14,10" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Device}" FontSize="12.5" FontWeight="SemiBold"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock FontSize="10.5" Foreground="{DynamicResource TextFaintBrush}"
+                                                       Margin="0,2,0,0">
+                                                <Run Text="{Binding WhenText, Mode=OneWay}" />
+                                                <Run Text="  ·  " />
+                                                <Run Text="{Binding VersionText, Mode=OneWay}" />
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding Message}" FontSize="10"
+                                                       Foreground="{DynamicResource TextFaintBrush}"
+                                                       TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                                        </StackPanel>
+
+                                        <Border Grid.Column="1" CornerRadius="6" Padding="7,2" VerticalAlignment="Top">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Success}" Value="False">
+                                                            <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding ResultText}" FontSize="10" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextBrush}" />
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center"
+                            Visibility="{Binding HasHistory, Converter={StaticResource InverseBoolToVis}}">
+                    <Border Width="52" Height="52" CornerRadius="15" Background="{DynamicResource SurfaceAltBrush}"
+                            HorizontalAlignment="Center">
+                        <TextBlock Text="&#xE81C;" Style="{StaticResource Glyph}" FontSize="20"
+                                   Foreground="{DynamicResource TextFaintBrush}" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="No driver updates recorded" FontSize="14" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" Margin="0,10,0,0" />
+                    <TextBlock Text="Successful and failed installs will be listed here."
+                               Style="{StaticResource SubText}" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

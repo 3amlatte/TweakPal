@@ -1,0 +1,31 @@
+TweakPal Freeware License
+Copyright (c) 2026 TweakPal
+
+TweakPal is free to use.
+
+Permission is granted to any person to use TweakPal free of charge for personal or
+commercial purposes and to redistribute the unmodified portable package or installer.
+
+You may not:
+- sell, rent, lease or sublicense TweakPal;
+- bundle TweakPal into a paid product without written permission;
+- remove or alter this notice or the copyright notice.
+
+The source code is provided for transparency and personal reference. No license is
+granted to copy, modify or redistribute the source code as part of another product.
+If you would like different terms, contact the author.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+TweakPal performs real system maintenance. Driver installs, cleaning, disk repair,
+SFC/DISM, disk optimization and network resets can change your PC. Use a backup and
+review every confirmation. There is no warranty that data loss or hardware problems
+will not occur.
+
+Third-party components (the .NET runtime and Windows libraries) remain subject to
+their own licenses when you distribute a self-contained build.

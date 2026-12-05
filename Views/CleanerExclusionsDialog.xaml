@@ -1,0 +1,100 @@
+<Window x:Class="TweakPal.Views.CleanerExclusionsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cleaner exclusions" Width="620" Height="500"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="{DynamicResource WindowBrush}"
+        TextElement.Foreground="{DynamicResource TextBrush}"
+        TextOptions.TextFormattingMode="Ideal">
+    <Border Background="{DynamicResource WindowBrush}" BorderBrush="{DynamicResource BorderStrongBrush}"
+            BorderThickness="1" CornerRadius="12">
+        <Grid Margin="24,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <StackPanel Margin="0,0,40,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="&#xE8D7;" Style="{StaticResource Glyph}" FontSize="16"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Cleaner exclusions" Style="{StaticResource H1}" FontSize="20" />
+                            <TextBlock Text="Folders in this list are never scanned or deleted."
+                                       Style="{StaticResource FaintText}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <Button Style="{StaticResource ChromeButton}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Click="Close_Click" ToolTip="Close">
+                    <TextBlock Text="&#xE8BB;" Style="{StaticResource Glyph}" FontSize="10" />
+                </Button>
+            </Grid>
+
+            <Border Grid.Row="1" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}"
+                    BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1"
+                    Padding="14,11" Margin="0,16,0,0">
+                <TextBlock FontSize="11" LineHeight="17" TextWrapping="Wrap"
+                           Text="Use exclusions for folders you want TweakPal to leave alone, such as a custom cache or a project folder. Subfolders are excluded too." />
+            </Border>
+
+            <Border Grid.Row="2" Style="{StaticResource Card}" Padding="10" Margin="0,14,0,0">
+                <Grid>
+                    <ListBox x:Name="ExclusionsList" Style="{StaticResource PlainList}"
+                             ItemContainerStyle="{StaticResource PlainListItem}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource CardTight}" Background="{DynamicResource SurfaceAltBrush}"
+                                        Padding="12,9" Margin="0,0,0,6">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="&#xE8B7;" Style="{StaticResource Glyph}" FontSize="12"
+                                                   Foreground="{DynamicResource TextFaintBrush}"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding}" FontSize="11.5"
+                                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                                   Margin="9,0,10,0" ToolTip="{Binding}" />
+                                        <Button Grid.Column="2" Content="Remove" Style="{StaticResource TinyButton}"
+                                                Click="Remove_Click" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Text="No exclusions yet."
+                               HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource FaintText}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Items.Count, ElementName=ExclusionsList}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="3" Margin="0,16,0,0">
+                <Button Content="Add folder…" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left"
+                        Click="AddFolder_Click" />
+                <Button Content="Close" Style="{StaticResource GhostButton}" HorizontalAlignment="Right"
+                        Click="Close_Click" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
