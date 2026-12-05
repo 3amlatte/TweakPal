@@ -273,8 +273,8 @@ public static class RenderTool
         try
         {
             var update = new AppUpdateInfo(
-                new Version(2, 0, 1),
-                "2.0.1",
+                new Version(2, 0, 2),
+                "2.0.2",
                 "https://example.com/TweakPal-1.5.1.zip",
                 new string('A', 64),
                 "• Faster driver scanning\n• Cleaner memory use\n• Fixed white text in Tools tabs\n• Improved update checks",

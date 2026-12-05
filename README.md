@@ -125,11 +125,14 @@ All interface body and status text is rendered in **white** for maximum contrast
 - “Scan now” runs the same scan immediately.
 
 ### TweakPal self-updates
-- **Settings → App updates** accepts a JSON feed URL (or uses `update.json` next to the exe).
+- **Settings → App updates** accepts a JSON feed URL. The default feed is:
+  `https://github.com/3amlatte/TweakPal/releases/latest/download/update.json`
 - **Check for TweakPal updates on startup** is off by default. **Install updates automatically** is also off; otherwise TweakPal shows a prompt first.
-- The updater downloads a portable zip, verifies its **SHA-256**, extracts it, then a small PowerShell helper closes TweakPal, copies the new files and restarts it.
-- The app folder must be writable by the current user; otherwise apply the update manually or launch TweakPal from a user-writable folder.
-- Feed format: `docs/update-feed.example.json`. Build a package with `TweakPal.exe --package-update <folder>`.
+- The updater downloads a portable update zip, verifies its **SHA-256**, extracts it, then a small PowerShell helper closes TweakPal, copies the new files and restarts it.
+- The app folder must be writable by the current user; the per-user installer satisfies this. Otherwise apply the update manually.
+- Every tagged release publishes `update.json`, `TweakPal-update.zip`, the portable zip, the installer and `SHA256SUMS.txt`. The feed uses a relative `TweakPal-update.zip` URL so existing installs always follow the latest release.
+- Releases are built by `.github/workflows/release.yml` when a `v*` tag is pushed. The workflow verifies the tag matches `TweakPal.csproj`, builds both artifacts, generates the feed/checksums and publishes the GitHub release.
+- Feed format: `docs/update-feed.example.json`. Build a local package with `TweakPal.exe --package-update <folder>`.
 
   ![Update available](docs/screenshots/update-dialog.png)
 
@@ -282,7 +285,7 @@ TweakPal/
 - **Software updates use winget.** TweakPal runs the same silent installers winget would; review the list before updating. Automatic updates are irreversible, and some packages still prompt for administrator approval or a reboot.
 - **System Restore is real.** Creating, deleting or applying a restore point needs administrator approval. Applying a restore restarts Windows and can undo changes made after that point. Deleting a point cannot be undone.
 - Disk health and battery figures are advisory. SMART counters are hidden by Windows for standard users on many PCs; **Read SMART (admin)** re-queries them. `Get-Volume` warnings are shown as-is and may indicate a dirty file system.
-- **TweakPal self-updates** download a zip, verify its SHA-256, copy the new files after the app exits, and restart it. The app folder must be writable. Only use a feed you control; HTTPS is strongly recommended.
+- **TweakPal self-updates** download a zip, verify its SHA-256, copy the new files after the app exits, and restart it. The app folder must be writable. The default feed is the official GitHub release feed; you can replace it with a feed you control. HTTPS is strongly recommended.
 - The scheduled task runs a scan only and reports to the log folder.
 - The health score is advisory and weights drivers 35%, junk 25%, startup 15% and storage 25%; volume and security warnings then deduct points.
 - GPU driver packages can exceed 700 MB and some drivers need a reboot. Catalog packages usually contain the driver only, not the vendor control panel.

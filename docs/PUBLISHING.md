@@ -27,6 +27,17 @@
 - [ ] Publish SHA-256 checksums for every artifact (`publish\SHA256SUMS.txt` is generated).
 - [ ] Host the self-update feed and package over HTTPS.
 
+## GitHub release pipeline
+
+- [x] `.github/workflows/release.yml` builds on every `v*` tag.
+- [ ] Bump `TweakPal.csproj`, `app.manifest` and the installer default version; commit and push.
+- [ ] Add `docs/RELEASE-<version>.md` (or let the workflow generate notes).
+- [ ] Create and push the tag: `git tag v2.0.1` and `git push origin v2.0.1`.
+- [ ] Watch the workflow: `gh run list` / `gh run watch`.
+- [ ] Confirm the release contains the portable zip, installer, `TweakPal-update.zip`, `update.json` and `SHA256SUMS.txt`.
+- [ ] Verify `https://github.com/3amlatte/TweakPal/releases/latest/download/update.json` returns the new version and hash.
+- [ ] Existing installs follow the default feed and can update from **Settings → App updates**.
+
 ## Safety checks
 
 - [ ] Test the self-updater from an older version end-to-end, including restart.

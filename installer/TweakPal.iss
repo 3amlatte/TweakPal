@@ -1,5 +1,7 @@
 #define MyAppName "TweakPal"
-#define MyAppVersion "2.0.0"
+#ifndef MyAppVersion
+#define MyAppVersion "2.0.1"
+#endif
 #define MyAppPublisher "TweakPal"
 #define MyAppExeName "TweakPal.exe"
 
@@ -27,7 +29,7 @@ LicenseFile=..\LICENSE.txt
 AppMutex=TweakPal.SingleInstance
 CloseApplications=yes
 RestartApplications=no
-VersionInfoVersion=2.0.0.0
+VersionInfoVersion={#MyAppVersion}.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription=TweakPal installer
 VersionInfoProductName={#MyAppName}

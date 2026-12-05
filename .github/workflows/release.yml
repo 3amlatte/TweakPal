@@ -1,0 +1,118 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Verify tag matches the project version
+        shell: pwsh
+        run: |
+          [xml]$project = Get-Content TweakPal.csproj
+          $version = ($project.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+          $tag = "${{ github.ref_name }}"
+          if ("v$version" -ne $tag) {
+            throw "Tag $tag does not match TweakPal version $version."
+          }
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Build
+        run: dotnet build -c Release --nologo
+
+      - name: Publish self-contained portable
+        run: >
+          dotnet publish -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true -o publish/win-x64 --nologo
+
+      - name: Stage portable package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path publish/portable -Force | Out-Null
+          Copy-Item publish/win-x64/TweakPal.exe publish/portable
+          Copy-Item LICENSE.txt,README.md,PRIVACY.md,CHANGELOG.md publish/portable
+          New-Item -ItemType Directory -Path publish/portable/docs -Force | Out-Null
+          Copy-Item docs/PUBLISHING.md publish/portable/docs
+          Copy-Item docs/screenshots publish/portable/docs -Recurse
+          Compress-Archive -Path publish/portable/* `
+            -DestinationPath "publish/TweakPal-$env:VERSION-portable-win-x64.zip" `
+            -CompressionLevel Optimal
+
+      - name: Build self-update package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path publish/update -Force | Out-Null
+          Copy-Item publish/win-x64/TweakPal.exe publish/update
+          Copy-Item LICENSE.txt,PRIVACY.md,CHANGELOG.md publish/update
+          Compress-Archive -Path publish/update/* `
+            -DestinationPath publish/TweakPal-update.zip -CompressionLevel Optimal
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc "/DMyAppVersion=$env:VERSION" installer/TweakPal.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with exit code $LASTEXITCODE." }
+
+      - name: Generate update feed and checksums
+        shell: pwsh
+        run: |
+          $version = $env:VERSION
+          $hash = (Get-FileHash publish/TweakPal-update.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $published = (Get-Date).ToUniversalTime().ToString("o")
+          $notes = "TweakPal $version is available. See the GitHub release for details."
+          [ordered]@{
+            version   = $version
+            url       = "TweakPal-update.zip"
+            sha256    = $hash
+            notes     = $notes
+            published = $published
+          } | ConvertTo-Json | Set-Content publish/update.json -Encoding utf8
+
+          $files = Get-ChildItem `
+            "publish/TweakPal-$version-portable-win-x64.zip", `
+            "publish/installer/TweakPal-$version-setup.exe", `
+            "publish/TweakPal-update.zip"
+          $lines = foreach ($file in $files) {
+            $fileHash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$fileHash  $($file.Name)"
+          }
+          $lines | Set-Content publish/SHA256SUMS.txt -Encoding utf8
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:VERSION
+          $tag = "${{ github.ref_name }}"
+          $assets = @(
+            "publish/TweakPal-$version-portable-win-x64.zip",
+            "publish/installer/TweakPal-$version-setup.exe",
+            "publish/TweakPal-update.zip",
+            "publish/update.json",
+            "publish/SHA256SUMS.txt"
+          )
+          $notesFile = "docs/RELEASE-$version.md"
+          if (Test-Path $notesFile) {
+            gh release create $tag @assets --title "TweakPal $version" --notes-file $notesFile --latest
+          } else {
+            gh release create $tag @assets --title "TweakPal $version" --generate-notes --latest
+          }

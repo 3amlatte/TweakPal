@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.1 — 2026-12-05
+
+### Added
+- Default self-update feed now points at the latest GitHub release (`update.json`).
+- GitHub Actions release workflow: a `v*` tag builds the portable zip, installer, self-update package, feed and checksums, then publishes the release.
+- Installer version is supplied by the release pipeline and matched to the project version.
+
+### Changed
+- Older settings with an empty update feed automatically receive the GitHub feed URL.
+- Release notes, update feed and SHA-256 checksums are generated for every tagged release.
+
 ## 2.0.0 — 2026-12-05
 
 ### Added

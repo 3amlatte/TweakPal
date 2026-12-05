@@ -6,12 +6,15 @@ namespace TweakPal.Services;
 
 public sealed class AppSettings : ObservableObject
 {
+    public const string DefaultUpdateFeedUrl =
+        "https://github.com/3amlatte/TweakPal/releases/latest/download/update.json";
+
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
     private bool _scanOnStartup;
     private bool _checkCatalog = true;
     private bool _createRestorePoint = true;
     private bool _showInboxDrivers = true;
-    private string _updateFeedUrl = string.Empty;
+    private string _updateFeedUrl = DefaultUpdateFeedUrl;
     private bool _checkForUpdatesOnStartup;
     private bool _installUpdatesAutomatically;
     private DateTime? _lastScanUtc;
@@ -92,6 +95,8 @@ public sealed class AppSettings : ObservableObject
                 var settings = JsonSerializer.Deserialize<AppSettings>(json, JsonOptions) ?? new AppSettings();
                 settings.CleanerExclusions ??= [];
                 settings.PinnedDriverVersions ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                if (string.IsNullOrWhiteSpace(settings.UpdateFeedUrl))
+                    settings.UpdateFeedUrl = DefaultUpdateFeedUrl;
                 return settings;
             }
         }
